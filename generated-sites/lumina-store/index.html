@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA | Modern Lifestyle & Tech Store</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <div class="container announcement-content">
+            <span>✨ Free Express Shipping on Orders Over $75 + 30-Day Easy Returns</span>
+            <div class="announcement-right">
+                <a href="#contact">Help & Support</a>
+                <span class="divider">|</span>
+                <select id="currencySelector" aria-label="Select Currency">
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <div class="mobile-menu-toggle" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            
+            <a href="#" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-cube"></i></span>
+                LUMINA<span>.</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <div class="mobile-menu-header">
+                    <span class="logo">LUMINA.</span>
+                    <button class="close-menu-btn" id="closeMenuBtn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#shop" class="nav-link" data-category="all">Shop All</a></li>
+                    <li><a href="#shop" class="nav-link" data-category="Audio">Audio</a></li>
+                    <li><a href="#shop" class="nav-link" data-category="Lifestyle">Lifestyle</a></li>
+                    <li><a href="#shop" class="nav-link" data-category="Wearables">Wearables</a></li>
+                    <li><a href="#shop" class="nav-link" data-category="Accessories">Accessories</a></li>
+                    <li><a href="#features" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="action-btn search-trigger" id="searchTrigger" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="action-btn wishlist-btn" id="wishlistBtn" aria-label="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlistBadge">0</span>
+                </button>
+                <button class="action-btn cart-btn" id="cartBtn" aria-label="Shopping Cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cartBadge">0</span>
+                </button>
+                <button class="action-btn user-btn" id="userBtn" aria-label="Account">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <button class="close-search" id="closeSearch"><i class="fa-solid fa-xmark"></i></button>
+            <h2>What are you looking for?</h2>
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search products, categories, features...">
+            </div>
+            <div class="search-suggestions">
+                <span>Popular searches:</span>
+                <button class="suggestion-tag" data-query="Wireless">Wireless Audio</button>
+                <button class="suggestion-tag" data-query="Smartwatch">Smartwatch</button>
+                <button class="suggestion-tag" data-query="Lamp">Desk Lamp</button>
+                <button class="suggestion-tag" data-query="Bottle">Bottle</button>
+            </div>
+            <div class="search-results-preview" id="searchResultsPreview">
+                <!-- Dynamic Search Results -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-slider">
+                <!-- Slide 1 -->
+                <div class="hero-slide active" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+                    <div class="container hero-content-grid">
+                        <div class="hero-text">
+                            <span class="hero-tag">NEW COLLECTION 2025</span>
+                            <h1>Designed For The <span class="gradient-text">Modern Flow</span></h1>
+                            <p>Discover minimalist aesthetics paired with uncompromising acoustic and daily utility performance.</p>
+                            <div class="hero-btns">
+                                <a href="#shop" class="btn btn-primary">Shop Collection <i class="fa-solid fa-arrow-right"></i></a>
+                                <a href="#features" class="btn btn-outline">Explore Features</a>
+                            </div>
+                            <div class="hero-stats">
+                                <div class="stat-item">
+                                    <h3>4.9/5</h3>
+                                    <p>Over 12,000+ Reviews</p>
+                                </div>
+                                <div class="stat-item">
+                                    <h3>100%</h3>
+                                    <p>Carbon Neutral Shipping</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-image-wrapper">
+                            <div class="floating-badge">
+                                <i class="fa-solid fa-award"></i>
+                                <span>Red Dot Design Award Winner</span>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000&auto=format&fit=crop" alt="Acoustic Pro Headphones" class="hero-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUST BADGES -->
+        <section class="trust-section">
+            <div class="container trust-grid">
+                <div class="trust-card">
+                    <div class="trust-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <div class="trust-info">
+                        <h4>Free Global Shipping</h4>
+                        <p>On all orders over $75</p>
+                    </div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                    <div class="trust-info">
+                        <h4>30-Day Returns</h4>
+                        <p>Hassle-free money back guarantee</p>
+                    </div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="trust-info">
+                        <h4>Secure Checkout</h4>
+                        <p>Encrypted 256-bit SSL safety</p>
+                    </div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon"><i class="fa-solid fa-headset"></i></div>
+                    <div class="trust-info">
+                        <h4>24/7 Expert Support</h4>
+                        <p>Always here to help you out</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES SECTION -->
+        <section class="section categories-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Explore Categories</h2>
+                    <p>Curated collections engineered for your everyday lifestyle</p>
+                </div>
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Dynamic or Static Category Cards -->
+                    <div class="category-card" data-category="Audio">
+                        <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=600&auto=format&fit=crop" alt="Audio">
+                        <div class="category-overlay">
+                            <h3>Audio & Sound</h3>
+                            <span>Explore (4 items)</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="Lifestyle">
+                        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=600&auto=format&fit=crop" alt="Lifestyle">
+                        <div class="category-overlay">
+                            <h3>Lifestyle & Home</h3>
+                            <span>Explore (3 items)</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="Wearables">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=600&auto=format&fit=crop" alt="Wearables">
+                        <div class="category-overlay">
+                            <h3>Wearables</h3>
+                            <span>Explore (3 items)</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="Accessories">
+                        <img src="https://images.unsplash.com/photo-1491637639811-60aa275f0930?q=80&w=600&auto=format&fit=crop" alt="Accessories">
+                        <div class="category-overlay">
+                            <h3>Accessories</h3>
+                            <span>Explore (2 items)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN SHOP SECTION -->
+        <section class="section shop-section" id="shop">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured Products</h2>
+                    <p>Hand-crafted essentials built with premium sustainable materials</p>
+                </div>
+
+                <!-- FILTER & SORT CONTROLS -->
+                <div class="shop-controls">
+                    <div class="filter-tabs" id="filterTabs">
+                        <button class="filter-btn active" data-filter="all">All Products</button>
+                        <button class="filter-btn" data-filter="Audio">Audio</button>
+                        <button class="filter-btn" data-filter="Lifestyle">Lifestyle</button>
+                        <button class="filter-btn" data-filter="Wearables">Wearables</button>
+                        <button class="filter-btn" data-filter="Accessories">Accessories</button>
+                    </div>
+                    <div class="sort-wrapper">
+                        <label for="sortSelect">Sort by:</label>
+                        <select id="sortSelect">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- PRODUCTS GRID -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Dynamic Products Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PROMO BANNER / SPOTLIGHT -->
+        <section class="section spotlight-section">
+            <div class="container">
+                <div class="spotlight-banner">
+                    <div class="spotlight-content">
+                        <span class="badge-tag">LIMITED TIME OFFER</span>
+                        <h2>Lumina Horizon Pro</h2>
+                        <p>Experience studio-grade active noise cancellation with 40-hour battery life and custom titanium acoustic drivers.</p>
+                        <div class="countdown-timer" id="countdownTimer">
+                            <div class="time-box"><span id="days">02</span><label>Days</label></div>
+                            <span class="colon">:</span>
+                            <div class="time-box"><span id="hours">14</span><label>Hours</label></div>
+                            <span class="colon">:</span>
+                            <div class="time-box"><span id="minutes">45</span><label>Mins</label></div>
+                            <span class="colon">:</span>
+                            <div class="time-box"><span id="seconds">30</span><label>Secs</label></div>
+                        </div>
+                        <button class="btn btn-primary" id="spotlightBuyBtn" data-id="1">Claim Offer — $299</button>
+                    </div>
+                    <div class="spotlight-image">
+                        <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=800&auto=format&fit=crop" alt="Lumina Horizon Pro">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS / REVIEWS -->
+        <section class="section reviews-section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Loved By Thousands</h2>
+                    <p>Read real experiences from design professionals, audiophiles, and creators worldwide.</p>
+                </div>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p>"The sound stage on the Horizon Pro headphones is breathtaking. Plus the minimalist design looks incredible on my desk setup."</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" alt="Sarah J.">
+                            <div>
+                                <h5>Sarah Jenkins</h5>
+                                <span>Product Designer, SF</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p>"Lightning fast shipping and the packaging felt like unboxing a luxury timepiece. The smart bottle keeps my water ice-cold all day."</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" alt="Marcus V.">
+                            <div>
+                                <h5>Marcus Vance</h5>
+                                <span>Architect & Creator</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p>"Customer service went above and beyond when I had a question about color options. Lumina is my go-to store now for tech gifts."</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop" alt="Elena R.">
+                            <div>
+                                <h5>Elena Rostova</h5>
+                                <span>Tech Journalist</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER / CLUB -->
+        <section class="section newsletter-section">
+            <div class="container newsletter-box">
+                <div class="newsletter-content">
+                    <span class="badge-tag">JOIN THE CLUB</span>
+                    <h2>Get 15% Off Your First Order</h2>
+                    <p>Subscribe to receive secret drops, designer stories, and exclusive subscriber-only discounts.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Enter your email address..." required id="newsletterEmail">
+                        <button type="submit" class="btn btn-primary">Subscribe Now</button>
+                    </form>
+                    <span class="form-note">We respect your privacy. Unsubscribe at any time.</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo footer-logo">
+                    <span class="logo-icon"><i class="fa-solid fa-cube"></i></span>
+                    LUMINA<span>.</span>
+                </a>
+                <p>Redefining everyday carry and lifestyle tech through uncompromising design, sustainability, and durability.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop Categories</h4>
+                <ul>
+                    <li><a href="#shop" data-category="Audio">Acoustic Audio</a></li>
+                    <li><a href="#shop" data-category="Lifestyle">Lifestyle & Home</a></li>
+                    <li><a href="#shop" data-category="Wearables">Smart Wearables</a></li>
+                    <li><a href="#shop" data-category="Accessories">Travel & Tech</a></li>
+                    <li><a href="#shop" data-category="all">New Releases</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <ul>
+                    <li><a href="#" id="trackOrderBtn">Track Your Order</a></li>
+                    <li><a href="#" id="returnsBtn">Returns & Exchanges</a></li>
+                    <li><a href="#" id="shippingBtn">Shipping Policy</a></li>
+                    <li><a href="#" id="faqBtn">Frequently Asked Questions</a></li>
+                    <li><a href="#" id="contactBtn">Contact Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Store Flagship</h4>
+                <p>450 Broadway, Soho District<br>New York, NY 10013<br>United States</p>
+                <p class="footer-contact-info"><i class="fa-solid fa-phone"></i> +1 (800) 555-0199</p>
+                <p class="footer-contact-info"><i class="fa-solid fa-envelope"></i> support@luminastore.com</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2025 LUMINA Lifestyle Inc. All rights reserved.</p>
+            <div class="payment-icons">
+                <i class="fa-brands fa-cc-visa" title="Visa"></i>
+                <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+                <i class="fa-brands fa-cc-amex" title="American Express"></i>
+                <i class="fa-brands fa-cc-apple-pay" title="Apple Pay"></i>
+                <i class="fa-brands fa-cc-paypal" title="PayPal"></i>
+            </div>
+            <div class="legal-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OUT CART DRAWER -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3>Your Shopping Bag (<span id="cartCountHeader">0</span>)</h3>
+            <button class="close-drawer" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="free-shipping-progress">
+            <div class="progress-text" id="freeShippingText">Add $75.00 more for Free Shipping</div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="shippingProgressBar"></div>
+            </div>
+        </div>
+
+        <div class="drawer-body" id="cartItemsContainer">
+            <!-- Cart items injected via JS -->
+            <div class="empty-cart-state">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <p>Your bag is currently empty.</p>
+                <button class="btn btn-primary" id="startShoppingBtn">Start Shopping</button>
+            </div>
+        </div>
+
+        <div class="drawer-footer" id="cartFooter" style="display: none;">
+            <div class="discount-code-box">
+                <input type="text" id="couponInput" placeholder="Discount code (e.g. LUMINA10)">
+                <button id="applyCouponBtn" class="btn btn-outline">Apply</button>
+            </div>
+            <div class="subtotal-row">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">$0.00</span>
+            </div>
+            <div class="discount-row" id="discountRow" style="display: none;">
+                <span>Discount (<span id="discountName"></span>)</span>
+                <span id="discountAmount">-$0.00</span>
+            </div>
+            <div class="shipping-row">
+                <span>Estimated Shipping</span>
+                <span id="shippingCost">FREE</span>
+            </div>
+            <div class="total-row">
+                <span>Total</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn btn-primary checkout-btn" id="checkoutBtn">
+                Proceed to Secure Checkout <i class="fa-solid fa-lock"></i>
+            </button>
+            <p class="secure-checkout-note"><i class="fa-solid fa-shield-halved"></i> 256-Bit Bank-Grade Encryption</p>
+        </div>
+    </div>
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <!-- WISHLIST DRAWER -->
+    <div class="wishlist-drawer" id="wishlistDrawer">
+        <div class="drawer-header">
+            <h3>Your Saved Wishlist (<span id="wishlistCountHeader">0</span>)</h3>
+            <button class="close-drawer" id="closeWishlist"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="wishlistItemsContainer">
+            <!-- Wishlist items injected via JS -->
+        </div>
+    </div>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="quick-view-grid" id="quickViewContent">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+    </div>
+
+    <!-- ACCOUNT MODAL -->
+    <div class="modal" id="accountModal">
+        <div class="modal-content account-modal-content">
+            <button class="close-modal" id="closeAccountModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="account-tabs">
+                <button class="acct-tab active" data-tab="login">Sign In</button>
+                <button class="acct-tab" data-tab="register">Create Account</button>
+            </div>
+            <div class="acct-form-container">
+                <form id="loginForm" class="acct-form active">
+                    <h3>Welcome Back</h3>
+                    <p>Sign in to track orders and view saved items.</p>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-options">
+                        <label><input type="checkbox"> Remember me</label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                </form>
+
+                <form id="registerForm" class="acct-form">
+                    <h3>Create Account</h3>
+                    <p>Join the Lumina Club for exclusive perks and rewards.</p>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="At least 8 characters" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Create Account</button>
+                </form>
+            </div>
+        </div>
+        <div class="modal-backdrop" id="accountBackdrop"></div>
+    </div>
+
+    <!-- CHECKOUT SUCCESS MODAL -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal-content text-center">
+            <div class="success-icon-badge">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for shopping with Lumina. Your order <strong id="orderNumberText">#LUM-94821</strong> has been confirmed and is being prepared for dispatch.</p>
+            <div class="order-summary-box" id="successOrderSummary">
+                <!-- Details -->
+            </div>
+            <button class="btn btn-primary" id="closeSuccessModal">Continue Shopping</button>
+        </div>
+        <div class="modal-backdrop"></div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-notification" id="toastNotification">
+        <i class="fa-solid fa-circle-check" id="toastIcon"></i>
+        <div class="toast-text">
+            <h5 id="toastTitle">Added to bag</h5>
+            <p id="toastMessage">Lumina Horizon Pro was added to your cart.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
